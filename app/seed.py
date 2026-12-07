@@ -1,6 +1,6 @@
 """Optional demo data: python -m app.seed (only on an empty database)."""
 
-from sqlmodel import Session, select
+from sqlmodel import Session
 
 from app.database import create_db_and_tables, engine
 from app.domains.customers.models import Address, Customer
@@ -16,7 +16,6 @@ def seed() -> None:
         )
 
         session.add_all([customer])
-        session.flush()
 
         session.commit()
         print("Demo data created.")
